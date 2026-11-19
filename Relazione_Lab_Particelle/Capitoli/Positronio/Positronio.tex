@@ -35,9 +35,9 @@ Perché si formi il positronio sfrutteremo una sorgente di $^{22}\mathrm{Na}$. D
 Per determinare il tempo di vita medio del Ps, è necessario avere due segnali distinti denominati di \textit{start} e \textit{stop}, chiaramente rivelabili. Perché i due segnali possano essere discriminati, il tempo che intercorre tra \textit{start} e \textit{stop} non dev'essere più breve dell'intervallo di sensibilità temporale della strumentazione utilizzata. Il $^{22}\mathrm{Ne}^*$ si diseccita quasi immediatamente emettendo un fotone $\gamma$ da 1.274 MeV, che possiamo considerare in coincidenza con l'emissione del positrone: la rivelazione di questo $\gamma$ costituirà il segnale di start per la misura. Se il $e^+$ dovesse annichilarsi con un $e^-$ del materiale, questo avverrà in tempi troppo brevi perché i due fotoni $\gamma$ di energia 0.511 MeV emessi dall'annichilazione possano essere distinti dal segnale di start. Analogamente, i tempi di decadimento del P-ps sono troppo brevi: non potremmo distinguere i fotoni $\gamma$ emessi nel decadimento dal $\gamma$ di start. L'evento che invece rende possibile la misura del tempo di vita del positronio è il segnale di stop fornitoci da uno dei due $\gamma$, ciascuno sempre di energia pari a 0.511 MeV, emessi quando l'o-Ps decade a causa del \textit{pick off} con un elettrone del materiale. 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.5\textwidth]{Capitoli/Positronio/decad_22Na.jpeg}
-    \caption{Rappresentazione schematica del decadimento della sorgente di $^{22}\mathrm{Na}$.}
-    \label{fig:deca_22Na}
+    \includegraphics[width=0.7\textwidth]{Capitoli/Positronio/setup.jpeg}
+    \caption{Rappresentazione schematica del setup sperimentale per la misura del tempo di vita del positronio.}
+    \label{fig:setup}
 \end{figure}
 La sorgente quindi, costituita da una targhetta di $^{22}\mathrm{Na}$ avvolta nel pexiglass, viene posizionata in mezzo a due scintillatori plastici collineari, uno più spesso e uno più sottile, che rivelano i due $\gamma$ di start e stop. La luce prodotta dagli scintillatori viene raccolta da due tubi fotomoltiplicatori e convertita in segnale elettrico. I segnali in corrente in uscita dall'anodo di ciascuno dei due PMT vengono elaborati da una catena elettronica. In particolare, ciascuno dei due segnali viene sdoppiato da un modulo di fan-in fan-out e mandato ad un CFD, che restituisce un segnale analogico  se il segnale in ingresso si trova in un range determinato da due soglie variabili dall'utilizzatore. I segnali ad onda quadra in uscita dai due CFD vengono mandati ad un TAC, il cui segnale in uscita viene letto da un MCA, che, in funzione dell'ampiezza dei segnali ricevuti li ordina in conteggi all'interno di un istogramma. Ciascun bin dell'istogramma corrisponde ad un canale dell'MCA. I dettagli della catena elettronica saranno illustrati più approfonditamente nel contesto della descrizione delle diverse fasi dell'acquisizione dati. Le caratteristiche della strumentazione utilizzata sono invece riportate nelle sezioni successive.  
 \subsection{Sorgenti radioattive}
@@ -66,6 +66,12 @@ Poiché il tempo di vita dei livelli eccitati del $^{60}\mathrm{Ni}^*$ è dell'o
     \caption{Schema dei livelli energetici e del decadimento del $^{60}\mathrm{Co}$.}
     \label{fig:decadimento_cobalto}
 \end{figure}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Capitoli/Positronio/decad_22Na.jpeg}
+    \caption{Rappresentazione schematica del decadimento della sorgente di $^{22}\mathrm{Na}$.}
+    \label{fig:deca_22Na}
+\end{figure}
 
 %\paragraph{Stima dell'attività delle sorgenti}
 %Nota l'attività nominale $A_0$ misurata alla data di certificazione $t_0$, l'attività residua $A(t)$ al momento della presa dati è determinata dalla legge del decadimento esponenziale:
@@ -88,8 +94,72 @@ Poiché il tempo di vita dei livelli eccitati del $^{60}\mathrm{Ni}^*$ è dell'o
 %    \caption{Parametri di decadimento, attività nominali alla data di certificazione e stima dell'attività residua (aggiornata a novembre 2026) per le sorgenti impiegate.}
 %    \label{tab:sorgenti}
 %\end{table}
-\subsection{Rivelatori a scintillazione}
-Il setup sperimentale è costituito da due scintillatori a Fluoruro di Bario ($\text{BaF}_2$) con diverso spessore, in modo dale che quello più spesso sia più efficente nel rivealre i fotoni più energetici. Grazie alla sua alta densità ($4.9 \,\unit{g/cm^3}$) esso possiede un'alta efficienza. Questo cristallo possiede molte bande di emissione, ma le emissioni più veloci hanno tempi di decadimento che variano da $600\,\unit{ps}$ a $800\, \unit{ps}$, riuscendo così a studiare i processi che richiedono una risposta veloce per la loro rivelazione. 
+\subsection{Rivelatori a scintillazione e fotomoltiplicatori}
+\label{subsec:scintillatori_pmt}
+
+La rivelazione dei fotoni $\gamma$ emessi nel decadimento del $^{22}\mathrm{Na}$ e nella successiva annichilazione del positronio è affidata a due rivelatori a scintillazione posti in geometria collineare ai lati della sorgente. In generale, un rivelatore a scintillazione è costituito dall'accoppiamento ottico tra un mezzo scintillante, capace di convertire una frazione dell'energia depositata dalla radiazione ionizzante in impulsi di luce visibile o ultravioletta, e un fotomoltiplicatore (PMT), che trasforma il debole lampo luminoso in un impulso elettrico misurabile tramite effetto fotoelettrico e successiva moltiplicazione secondaria. 
+
+A seconda della natura del mezzo attivo, gli scintillatori si dividono in due grandi famiglie:
+\begin{itemize}
+    \item \textbf{Scintillatori inorganici} (es.\ $\mathrm{NaI(Tl)}$, $\mathrm{CsI(Tl)}$, $\mathrm{BaF}_2$): cristalli caratterizzati generalemente da un elevato numero atomico $Z$ e alta densità, fattori che favoriscono l'assorbimento fotoelettrico e garantiscono un'ottima resa luminosa (\textit{light yield}) e risoluzione energetica. Tuttavia, il meccanismo di luminescenza legato alla struttura a bande elettroniche del reticolo cristallino comporta tempi di decadimento generalmente lenti $\sim 200\text{--}600\text{ ns}$, con l'eccezione di cristalli specifici come il $\mathrm{BaF_2}$ che possiede una \textbf{componente veloce} sub-nanosecondo $\tau_f\sim 0.8\text{ ns}$ sovrapposta a una \textbf{lenta} da $\tau_s\sim 620\text{ ns}$.
+    \item \textbf{Scintillatori organici plastici}: soluzioni solide polimeriche a basso numero atomico efficace (composte essenzialmente da idrogeno e carbonio, $Z \simeq 6$) e bassa densità. Pur avendo una resa luminosa inferiore e una bassa probabilità di assorbimento fotoelettrico, presentano una risposta temporale estremamente rapida ($\tau \sim 1\text{--}2\text{ ns}$).
+\end{itemize}
+
+In questo esperimento abbiamo a disposizioni due scintillatori inorganici ai cristalli di Fluoruro di Bario ($\mathrm{BaF_2}$) con diverso spessore, in modo dtale da ottimizzare la rivelazione dei fotoni di start e stop: il segnale di start ($1.275\text{ MeV}$) viene rivelato dallo scintillatore più spesso, mentre il segnale di stop ($511\text{ keV}$) viene rivelato dallo scintillatore più sottile. Entrambi i cristalli sono accoppiati a un fotomoltiplicatore (PMT).
+
+\textbf{Interazione dei fotoni e spettro caratteristico (Spalla Compton)}\\
+Essendo privi di carica elettrica, i fotoni $\gamma$ non eccitano direttamente le molecole dello scintillatore, ma devono prima trasferire tutta o parte della propria energia a elettroni del mezzo tramite tre processi principali: effetto fotoelettrico ($\sigma_{\text{pe}} \propto Z^{4\text{--}5} E_\gamma^{-3.5}$), diffusione Compton ($\sigma_{\text{C}} \propto Z$) e produzione di coppie ($\sigma_{\text{pair}} \propto Z^2$, possibile solo sopra la soglia $E_\gamma > 2m_e c^2 = 1.022\text{ MeV}$).
+
+Dato il ridotto spessore degli scintillatori presenti in laboratorio, nel range energetico di nostro interesse ($511\text{ keV}$ e $1.275\text{ MeV}$) l'interazione per effetto fotoelettrico è del tutto trascurabile rispetto a all'effetto Compton. Di conseguenza, negli spettri acquisiti non è visibile il caratteristico \textit{fotopicco} di assorbimento totale, ma si osserva esclusivamente la \textbf{spalla Compton}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Capitoli/Positronio/compton.png}
+    \caption{Rappresentazione ideale di uno spettro $\gamma$ acquisito da uno scintillatore, con evidenziata la spalla Compton.}
+    \label{fig:compton_edge}
+
+\end{figure}
+Nello scattering Compton, un fotone incidente di energia $E_\gamma$ urta elasticamente un elettrone atomico (considerato libero e a riposo) venendo deflesso di un angolo $\theta$ rispetto alla direzione originaria. Per la conservazione del quadrimomento, l'energia del fotone diffuso $E'_\gamma(\theta)$ e l'energia cinetica $E_{e^-}(\theta)$ ceduta all'elettrone di rinculo sono date da:
+\begin{equation}
+    E'_\gamma(\theta) = \frac{E_\gamma}{1 + \frac{E_\gamma}{m_e c^2}(1 - \cos\theta)} \implies E_{e^-}(\theta) = E_\gamma - E'_\gamma(\theta) = E_\gamma \frac{\frac{E_\gamma}{m_e c^2}(1 - \cos\theta)}{1 + \frac{E_\gamma}{m_e c^2}(1 - \cos\theta)}
+    \label{eq:compton_recoil}
+\end{equation}
+Al variare dell'angolo di diffusione da $\theta = 0$ ($E_{e^-} = 0$) fino a $\theta = \pi$ (\textit{backscattering}), l'energia rilasciata dall'elettrone nello scintillatore forma una distribuzione continua che si arresta bruscamente in corrispondenza del valore massimo trasferibile, noto come \textbf{spalla Compton} (\textit{Compton edge}):
+\begin{equation}
+    E_{\text{edge}} \equiv E_{e^-}(\theta = \pi) = E_\gamma \frac{\frac{2E_\gamma}{m_e c^2}}{1 + \frac{2E_\gamma}{m_e c^2}} = \frac{E_\gamma}{1 + \frac{m_e c^2}{2E_\gamma}}
+    \label{eq:compton_edge}
+\end{equation}
+Sostituendo $m_e c^2 = 511\text{ keV}$ nell'Equazione~\eqref{eq:compton_edge}, si ricavano le posizioni teoriche delle spalle Compton per le due emissioni della sorgente di $^{22}\mathrm{Na}$:
+\begin{itemize}
+    \item Per i fotoni di annichilazione ($E_\gamma = 511\text{ keV}$):
+    \begin{equation*}
+        E_{\text{edge}}^{(511)} = \frac{2}{3} E_\gamma \simeq 341\text{ keV}
+    \end{equation*}
+    \item Per il fotone di diseccitazione del $^{22}\mathrm{Ne}^*$ ($E_\gamma = 1275\text{ keV}$):
+    \begin{equation*}
+        E_{\text{edge}}^{(1275)} = \frac{1275\text{ keV}}{1 + \frac{511}{2 \times 1275}} \simeq 1062\text{ keV} \simeq 1.06\text{ MeV}
+    \end{equation*}
+\end{itemize}
+Nello spettro sperimentale, a causa della risoluzione energetica finita dello scintillatore e delle fluttuazioni statistiche nel numero di fotoelettroni prodotti nel PMT, il gradino netto previsto teoricamente a $E_{\text{edge}}$ appare smussato, assumendo la forma di una discesa graduale sul fronte ad alta energia della spalla.
+
+\textbf{Fotomoltiplicatori (PMT)}\\
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Capitoli/Positronio/Photomultiplier_schema_en.png}
+    \caption{Rappresentazione esemplificativa del funzionamento di un PMT con le componenti principali.}
+    \label{fig:PMT}
+
+\end{figure}
+
+I fotoni ottici prodotti per fluorescenza nello scintillatore (tipicamente qualche centinaio o migliaio per evento, con lunghezza d'onda intorno a $\lambda \simeq 420\text{ nm}$) vengono guidati verso il tubo fotomoltiplicatore (PMT), un dispositivo sotto vuoto spinto progettato per convertire il segnale luminoso in un impulso di carica amplificato preservando l'informazione temporale e la linearità con l'energia depositata. I fotoni quindi colpiscono il cosidetto fotocatodo producendo al più un elettrone per fotonee. In generale un fotocatodo emette in media meno elettroni dei fotoni incidetti perchè non tutti i fotoni causano effetto fotoelettrico. Il rapporto tra elettroni prodotti e fotoni incidenti è detta \textbf{efficienza quantica} ($\mathrm{QE}(\lambda)$) che dipende dalla lunghezza d'onda incidente. Nei fotocatodi standard si attesta intorno al $20\text{--}30\%$ nel visibile/blu.
+
+La sezione amplificatrice è costituita da una serie di $N$ elettrodi intermedi detti \textit{dinodi} (tipicamente $N \sim 10\text{--}12$), mantenuti a potenziali crescenti tramite una rete resistiva esterna (\textit{partitore di tensione} alloggiato nella base del PMT). Un elettrone accelerato tra due dinodi successivi acquista energia sufficiente a estrarre, per emissione secondaria, un numero medio $\delta$ di elettroni (con $\delta \propto \Delta V$ generalmente compreso tra $3$ e $5$). Dopo $N$ stadi di moltiplicazione a valanga, il guadagno complessivo del fototubo risulta:
+\begin{equation}
+    G = \delta^N \propto V^N
+\end{equation}
+raggiungendo facilmente fattori dell'ordine di $10^6\text{--}10^7$. La nube elettronica viene infine raccolta sull'\textbf{anodo}, generando in uscita un impulso di corrente negativo con fronte di salita rapidissimo (pochi nanosecondi) e carica totale $Q \propto E_{\text{dep}}$ direttamente proporzionale all'energia rilasciata nello scintillatore.
+    
+Poiché la dipendenza del guadagno dalla tensione di alimentazione $V$ è di tipo potenza ($G \propto V^N$), la stabilità dell'alimentatore ad alta tensione è cruciale per evitare derive nella calibrazione energetica.
 \section{Catena elettronica}
 
 \section{Acquisizione degli spettri}
