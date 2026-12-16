@@ -51,3 +51,4 @@ main-frn.tex
 # Evita di ignorare cartelle importanti o file nascosti del sistema
 .DS_Store
 Thumbs.db
+Volantino_Fede/
