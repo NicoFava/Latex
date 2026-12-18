@@ -3,52 +3,35 @@
 %
 % LuxSleek-CV 1.1 LaTeX template
 % Author: Andreï V. Kostyrka, University of Luxembourg
-%
-% 1.1: added tracking and letter-spacing for prettier lower caps, added `~` for language levels
-% 1.0: initial release
-%
-% This template fills the gap in the available variety of templates
-% by proposing something that is not a custom class, not using any
-% hard-coded settings deeply hidden in style files, and provides
-% a handful of custom command definitions that are as transparent as it gets.
-% Developed at the University of Luxembourg.
-%
-% *NOTHING IS HARCODED, and never should be.*
-%
-% Target audience: applicants in the IT industry, or business in general
-%
-% The main strength of this template is, it explicitly showcases how
-% to break the flow of text to achieve the most flexible right alignment
-% of dates for multiple configurations.
+% Adapted by: Nicolò Favagrossa
 
-\documentclass[11pt, a4paper]{article} 
+\documentclass[11pt, a4paper]{article}
 
-\usepackage[T1]{fontenc}     % We are using pdfLaTeX,
-\usepackage[utf8]{inputenc}  % hence this preparation
-\usepackage[british]{babel}  
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
 \usepackage{fontawesome5}
 \usepackage[left = 0mm, right = 0mm, top = 0mm, bottom = 0mm]{geometry}
-\usepackage[stretch = 25, shrink = 25, tracking=true, letterspace=30]{microtype}  
-\usepackage{graphicx}        % To insert pictures
-\usepackage{xcolor}          % To add colour to the document
-\usepackage{marvosym}        % Provides icons for the contact details
+\usepackage[stretch = 25, shrink = 25, tracking=true, letterspace=30]{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{marvosym}
 
-\usepackage{enumitem}        % To redefine spacing in lists
-\setlist{parsep = 0pt, topsep = 0pt, partopsep = 1pt, itemsep = 1pt, leftmargin = 6mm}
+\usepackage{enumitem}
+\setlist{parsep = 0pt, topsep = 0pt, partopsep = 1pt, itemsep = 1.5pt, leftmargin = 5mm}
 
-\usepackage{FiraSans}        % Change this to use any font, but keep it simple
+\usepackage[lf]{FiraSans}
 \renewcommand{\familydefault}{\sfdefault}
 
 \definecolor{cvblue}{HTML}{304263}
 
 %%%%%%% USER COMMAND DEFINITIONS %%%%%%%%%%%%%%%%%%%%%%%%%%%
-% These are the real workhorses of this template
-\newcommand{\dates}[1]{\hfill\mbox{\textbf{#1}}} % Bold stuff that doesn’t got broken into lines
-\newcommand{\is}{\par\vskip.5ex plus .4ex} % Item spacing
+\newcommand{\dates}[1]{\hfill\mbox{\textbf{#1}}}
+\newcommand{\is}{\par\vskip.5ex plus .3ex}
 \newcommand{\smaller}[1]{{\small$\diamond$\ #1}}
-\newcommand{\headleft}[1]{\vspace*{3ex}\textsc{\textbf{#1}}\par%
+\newcommand{\headleft}[1]{\vspace*{2.3ex}\textsc{\textbf{#1}}\par%
     \vspace*{-1.5ex}\hrulefill\par\vspace*{0.7ex}}
-\newcommand{\headright}[1]{\vspace*{2.5ex}\textsc{\Large\color{cvblue}#1}\par%
+\newcommand{\headright}[1]{\vspace*{1.9ex}\textsc{\Large\color{cvblue}#1}\par%
      \vspace*{-2ex}{\color{cvblue}\hrulefill}\par}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -56,7 +39,6 @@
 
 \begin{document}
 
-% Style definitions -- killing the unnecessary space and adding the skips explicitly
 \setlength{\topskip}{0pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
@@ -65,94 +47,118 @@
 \raggedbottom
 
 \begin{minipage}[t]{0.33\textwidth} %% Left column -- outer definition
-%  Left column -- top dark rectangle
 \colorbox{cvblue}{\begin{minipage}[t][5mm][t]{\textwidth}\null\hfill\null\end{minipage}}
 
-\vspace{-.2ex} % Eliminates the small gap
+\vspace{-.2ex}
 \colorbox{cvblue!90}{\color{white}  %% LEFT BOX
-\kern0.09\textwidth\relax% Left margin provided explicitly
+\kern0.09\textwidth\relax
 \begin{minipage}[t][293mm][t]{0.82\textwidth}
 \raggedright
-\vspace*{2.5ex}
+\vspace*{2.2ex}
 
-\Large Nicolò \textbf{\textsc{Favagrossa}} \normalsize 
+\Large Nicolò \textbf{\textsc{Favagrossa}} \normalsize
 
-% Centering without extra vertical spacing
-\null\hfill\includegraphics[width=0.65\textwidth]{Fototessera.jpg}\hfill\null
+% Comment out the two lines below for photo-free PhD/international applications (e.g. UK/US)
+\vspace*{0.8ex}
+\null\hfill\includegraphics[width=0.62\textwidth]{Fototessera.jpg}\hfill\null
 
-\vspace*{0.5ex} % Extra space after the picture
+\vspace*{0.3ex}
 
 \headleft{Profile Summary}
-Physics Master’s student specializing in Particles and Astroparticles with 2+ years of R\&D experience and active involvement in the JUNO international collaboration. Proven expertise in developing C++ (CERN ROOT) and Python data analysis tools for detector characterization and cosmogenic background reduction. Having worked in both fast-paced startups and large-scale collaborations, I am highly motivated to provide dedicated technical support to large-scale projects.
+\small
+Second-year MSc student in Particle and Astroparticle Physics at the University of Milan, with over two years of hands-on R\&D laboratory experience.
+\vspace*{0.6ex}
 
-\headleft{Contacts}
-\small % To fit more content
-\MVAt\ {\small nicolo.favagrossa@gmail.com} \\[0.4ex]
-\Mobilefone\ +39\,389\,0155686 \\[0.5ex]
-\faLinkedin\ \href{https://www.linkedin.com/in/nicolo-favagrossa/}{Nicolò Favagrossa} \\[0.5ex]
-\faGithub\ \href{https://github.com/NicoFava}{NicoFava} \\[0.5ex]
-\faGlobe\ \href{https://nicofava.github.io/}{nicofava.github.io}
+Developed C++ (CERN ROOT), Geant4, and Python tools for detector characterization, Monte Carlo simulation, and statistical data analysis (BSc thesis and upcoming MSc thesis with the Milan JUNO group).
+\vspace*{0.6ex}
+
+Combining experimental hardware proficiency with quantitative analysis, I aim to pursue experimental physics research (PhD/fellowships) or technical R\&D roles bridging instrumentation, simulation, and data analysis.
 \normalsize
 
-\headleft{Personal Information}
-Citizenship: \textbf{Italian} \\[0.5ex]
-Driving License: \textbf{B} \\[0.5ex]
-Languages: \\
-\textbf{Italian} (Native) \\
-\textbf{English C1} (University Certified)
+\headleft{Contacts}
+\small
+\MVAt\ {\footnotesize nicolo.favagrossa@gmail.com} \\[0.5ex]
+% Phone omitted from public GitHub version for privacy -- uncomment for direct applications:
+% \Mobilefone\ +39\,389\,0155686 \\[0.5ex]
+\faMapMarker*\ Milan, Italy \\[0.5ex]
+\faGlobe\ \href{https://nicofava.github.io/}{nicofava.github.io} \\[0.5ex]
+\faGithub\ \href{https://github.com/NicoFava}{github.com/NicoFava} \\[0.5ex]
+\faLinkedin\ \href{https://www.linkedin.com/in/nicolo-favagrossa/}{in/nicolo-favagrossa}
+\normalsize
 
-\headleft{Soft Skills}
+\headleft{Languages \& Details}
+\small
+\textbf{Italian:} Native \\[0.4ex]
+\textbf{English:} C1 (University Certified) \\[0.4ex]
+\textbf{Citizenship:} Italian
+\normalsize
+
+\headleft{Research Interests}
+\small
 \begin{itemize}
-\item Scientific Communication
-\item Logico-Quantitative Analysis
-\item Data Management \& Interpretation
-\item High-Pressure Problem Solving
-\item Autonomous Decision Making
+\item Particle \& Astroparticle Physics
+\item Detector Physics \& Instrumentation
+\item Geant4 \& Monte Carlo Simulations
+\item Statistical Data Analysis
+\item Experimental Metrology \& DAQ
 \end{itemize}
+\normalsize
 
 \end{minipage}%
-\kern0.09\textwidth\relax%%Right margin provided explicitly to stretch the colourbox
+\kern0.09\textwidth\relax
 }
 \end{minipage}% Right column
-\hskip2.5em% Left margin for the white area
-\begin{minipage}[t]{0.56\textwidth}
-\setlength{\parskip}{0.8ex}% Adds spaces between paragraphs; use \\ to add new lines without this space. Shrink this amount to fit more data vertically
+\hskip2.1em%
+\begin{minipage}[t]{0.575\textwidth}
+\hypersetup{urlcolor=cvblue, linkcolor=cvblue}
+\setlength{\parskip}{0.55ex}
 
-\vspace{2ex}
-
-\headright{Professional Experience}
-
-\textsc{Junior R\&D Lab Technician} | \textit{Prometheus S.p.A.} \textit{(Promoted from Assistant R\&D Technician in Jan 2025)} \dates{Nov 2023 – May 2026} \\
-\smaller{Joined an early-stage energy startup, supporting its transition from a small laboratory to a large-scale R\&D facility at Kilometro Rosso.} \\
-\smaller{Proposed and implemented original experimental campaigns and data acquisition strategies based on theoretical insights.} \\
-\smaller{Developed numerical models using Python and C++ to validate physical phenomena; performed extensive scientific literature reviews to redesign experimental setups; calibrated complex sensors for high-precision measurement campaigns.}\\
-\smaller{Acted as a technical bridge between internal R\&D, academic partners, and investors, delivering high-level scientific reports.}\\
-\smaller{Collaborated within a heterogeneous and multidisciplinary team, assisting Senior Nuclear Engineers in the setup and operation of specialized nuclear instrumentation; developed practical hardware problem-solving skills in high-pressure laboratory environments.}
+\vspace{1.0ex}
 
 \headright{Education}
 
-\textsc{Master's Degree in Physics} \\
-\textit{Università degli Studi di Milano} \dates{2025 – Present} \\
-\smaller{Specialization: Particle and astroparticle Physics.}
+\textsc{Master's Degree in Physics} \dates{2025 -- Present} \\
+\textit{Università degli Studi di Milano} \\
+\smaller{Track: Experimental Particle and Astroparticle Physics.} \\
+\smaller{Completing final coursework ahead of MSc thesis with the Milan JUNO group.}
+% Uncomment if you wish to include your current MSc GPA:
+% \\ \smaller{Current GPA: XX.X/30 (Expected graduation: 2027).}
 
 \is
 
-\textsc{Bachelor’s Degree in Physics} \\
-\textit{Università degli Studi di Milano} \dates{2020 – 2024} \\
-\textit{Final Grade: 105/110.}\\
-\smaller{Thesis Title: Cosmic Muons in JUNO: Data Analysis of the Detector Filling Phase}
+\textsc{Bachelor's Degree in Physics} \dates{2020 -- 2024} \\
+\textit{Università degli Studi di Milano} \hfill \textit{Final Grade: \textbf{105/110}} \\
+\smaller{Thesis: \textit{Cosmic Muons in JUNO: Data Analysis of the Detector Filling Phase.}}
 
-\headright{Research Experience}
-\textsc{Undergraduate Researcher (Bachelor Thesis)} | \textit{JUNO International Collaboration} \dates{2024} \\
-\smaller{Characterized the cosmic muon flux for the Jiangmen Underground Neutrino Observatory (JUNO) during the finale detector filling phase.}\\
-\smaller{Developed an independent C++ (CERN ROOT) data analysis method to identify cosmic muon events from raw data; performed comparative benchmarking against official JUNO collaboration algorithms to validate event selection efficiency and detector response.}\\
-\smaller{Successfully measured muon rates (compatible with the Monte Carlo expectation) and contributing to the optimization of detector veto strategies, essential for future solar neutrino measurements and cosmogenic background reduction.}\\
+\headright{Research Experience \& Selected Projects}
 
-\headright{Technical and Others Skills}
+\textsc{Undergraduate Researcher (BSc)} | \textit{JUNO Collaboration (UniMi)} \dates{2024} \\
+\smaller{Characterized the cosmic muon flux from early raw data during the final filling phase of the Jiangmen Underground Neutrino Observatory (JUNO) Central Detector.} \\
+\smaller{Developed an independent C++ (CERN ROOT) selection pipeline and benchmarked event selection efficiency and detector response against official collaboration algorithms.} \\
+\smaller{Measured muon rates consistent with Monte Carlo expectations, contributing to detector veto optimization for cosmogenic background reduction.}
 
-\smaller{\textbf{Programming:} C++ (CERN ROOT, Simulations), Python (Modelling, Data Analysis), Linux (Bash, Terminal), Git/GitHub.} \\
-\smaller{\textbf{Tools:} LaTeX (Scientific Documentation), Microsoft Office (Advanced Excel), Data Acquisition Software.} \\
-\smaller{\textbf{Laboratory:} Nuclear Instrumentation, Sensor Calibration, Proactive Bibliographic Research.}
+\is
+
+\textsc{Selected Computational Projects} \hfill \mbox{\small\href{https://nicofava.github.io/projects/}{\faLink\ nicofava.github.io/projects}} \\
+\smaller{\textbf{IceCube Neutrino Point-Source Search} \textit{(Python, SkyLLH, HEALPix):} Maximum-likelihood sky scan across 14 years of IceCube track open data.} \\
+\smaller{\textbf{LHC Higgs Production \& $H \to ZZ^* \to 4\ell$} \textit{(PyROOT, MadGraph5):} Matrix-element simulation and invariant-mass reconstruction using ATLAS 13 TeV Open Data.} \\
+\smaller{\textbf{Silicon Detector Simulation \& $^{90}\mathrm{Sr}$ Spectrum} \textit{(Geant4, Python):} Geant4 energy-loss modelling coupled with ORTEC MCA binary parsing and Landau/Langaus fits.}
+
+\headright{Professional Experience}
+
+\textsc{Junior R\&D Lab Technician} | \textit{Prometheus S.p.A.} \dates{Nov 2023 -- May 2026} \\
+{\small\textit{Promoted from Assistant R\&D Technician (Jan 2025) $\cdot$ Kilometro Rosso, Bergamo}} \\
+\smaller{Supported the laboratory scale-up from early prototype test benches to a structured R\&D facility while pursuing BSc and MSc degrees in Physics.} \\
+\smaller{Defined experimental test protocols, calibrated sensors, and monitored measurement reproducibility and systematic uncertainties across measurement campaigns.} \\
+\smaller{Developed Python and C++ scripts for data acquisition (DAQ) processing, cross-configuration benchmarking, and hardware diagnostics.} \\
+\smaller{Collaborated within multidisciplinary engineering teams on instrumentation setup, troubleshooting, and structured technical reporting.}
+
+\headright{Technical Skills}
+
+\smaller{\textbf{Programming \& Simulation:} C++ (CERN ROOT, Geant4), Python (PyROOT, NumPy, SciPy), MadGraph5/Pythia8, Linux (Bash), Git/GitHub.} \\
+\smaller{\textbf{Data Analysis \& Statistics:} Monte Carlo Methods, Maximum-Likelihood Fits (SkyLLH, Langaus), Uncertainty \& Systematics Analysis, HEALPix.} \\
+\smaller{\textbf{Laboratory \& Hardware:} Detector Chains (PMT, Scintillators, Si Detectors, ORTEC MCA), Electronics \& DAQ, Oscilloscopes, Sensor Calibration.} \\
+\smaller{\textbf{Documentation \& Tools:} LaTeX (Scientific Documentation), DAQ Software, Microsoft Excel.}
 
 \end{minipage}
 
